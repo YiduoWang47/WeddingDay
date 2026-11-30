@@ -284,6 +284,8 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     top: 14px;
     left: 70px;
     transform: none;
+    pointer-events: none;
+    z-index: 5;
 }
 
 /* Bottom right: no rotation. On mobile it sits at the bottom right corner of the frame */
@@ -298,25 +300,35 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 @media (min-width: 801px) {
     .floater { width: clamp(140px, 14vw, 320px); padding: 8px; }
     
-    .floater-2 { 
+    .floater-1 { 
+        top: 8vh; 
         right: 15vw; 
+        transform: rotate(4deg); 
+    }
+    .floater-2 { 
+        top: 10vh; 
+        right: 15vw; 
+        transform: rotate(-5deg); 
     }
     .floater-3 { 
+        top: 12vh; 
         right: 15vw; 
+        transform: rotate(2deg); 
     }
     .floater-4 { 
+        bottom: 24vh; 
         right: 20vw; 
+        transform: rotate(5deg); 
     }
     .floater-5 { 
         bottom: 30vh; 
         right: 15vw; 
-    }
-    .floater-1 { 
-        right: 15vw; 
+        transform: rotate(1deg); 
     }
     .floater-6 { 
         bottom: 15vh; 
         right: 20vw; 
+        transform: rotate(-3deg); 
     }
 
     .corner-tl,
@@ -348,11 +360,11 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         right: 5vw; 
     }
     .floater-4 { 
-        bottom: 28vh; 
+        bottom: 38vh; 
         right: 5vw; 
     }    
     .floater-5 { 
-        bottom: 23vh; 
+        bottom: 28vh; 
         right: 3vw; 
     }
     .floater-6 { 
