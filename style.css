@@ -203,6 +203,8 @@ h4 {
     border-radius: 4px;
 }
 
+.map-small  { max-width: 60%; height: 240px; }
+
 details { border-bottom: 1px solid rgba(36, 59, 47, 0.2); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 500; }
 details p { margin: 10px 0 0; color: var(--burgundy); }
@@ -391,7 +393,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 
 @media (orientation: portrait) and (max-width: 800px) {
     h4 { font-size: 1.5rem; }
-    
+
     .floater {
         transition: translate 0.35s ease;
     }
