@@ -464,3 +464,53 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     html { scroll-behavior: auto; }
     .sidebar, .nav-toggle span { transition: none; }
 }
+
+/* ---------- Map pop-ups ---------- */
+
+.map-btn {
+    background: none;
+    border: 0;
+    padding: 0 0.15em;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.map-pop {
+    display: none;                   /* hidden until hovered or pinned */
+    position: fixed;                 /* JavaScript sets left and top */
+    z-index: 60;                     /* above the sidebar, photos and menu button */
+    width: min(360px, 92vw);
+    padding-top: 8px;                /* an invisible bridge, so moving the mouse from icon to map doesn't close it */
+}
+.map-pop.above { padding-top: 0; padding-bottom: 8px; }   /* used when there's no room below the icon */
+
+.map-pop iframe {
+    display: block;
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Pinned open by a click or tap */
+.map-tip.pinned .map-pop { display: block; }
+
+/* Mouse over (computers only) */
+@media (hover: hover) {
+    .map-tip:hover .map-pop { display: block; }
+}
+
+/* Touchscreens: show the map centred on the screen, where there's always room */
+@media (hover: none) {
+    .map-pop {
+        left: 50% !important;        /* overrides the position JavaScript sets */
+        top: 50% !important;
+        transform: translate(-50%, -50%);
+        width: min(92vw, 420px);
+        padding: 0;
+    }
+    .map-pop iframe { height: min(60vh, 360px); }
+}

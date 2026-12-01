@@ -88,31 +88,99 @@ document.addEventListener("pointerdown", (e) => {
     floaters.forEach((p) => p.classList.toggle("is-front", p === tapped));
 });
 
-// ---- TEMPORARY: size readout for experimenting. Delete this whole block when done. ----
-(function () {
-    const badge = document.createElement("div");
-    badge.style.cssText =
-        "position:fixed; bottom:8px; left:50%; transform:translateX(-50%);" +
-        "padding:6px 12px; border-radius:6px; background:rgba(0,0,0,0.75);" +
-        "color:#fff; font:13px/1.4 monospace; z-index:99999; pointer-events:none;" +
-        "white-space:nowrap;";
-    document.body.appendChild(badge);
+// ---- Map pop-ups: <span class="map-tip" data-map="Place name or address"></span> ----
+document.querySelectorAll(".map-tip").forEach((tip) => {
+    const place = tip.dataset.map;
 
-    // The same conditions your CSS uses, so the label matches what the CSS is doing
-    const landscapePhone = window.matchMedia("(orientation: landscape)");
-    const computer = window.matchMedia("(min-width: 801px)");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "map-btn";
+    btn.textContent = "\u{1F5FA}\uFE0F";
+    btn.setAttribute("aria-label", `Show map: ${place}`);
+    btn.setAttribute("aria-expanded", "false");
 
-    function update() {
-        let mode = "phone portrait";
-        if (landscapePhone.matches) mode = "phone landscape"; 
-        if (computer.matches) mode = "computer";
+    const pop = document.createElement("span");
+    pop.className = "map-pop";
+    const frame = document.createElement("iframe");
+    frame.title = `Map of ${place}`;
+    frame.referrerPolicy = "no-referrer-when-downgrade";
+    pop.appendChild(frame);
 
-        const orientation = window.innerHeight >= window.innerWidth ? "portrait" : "landscape";
-        badge.textContent =
-            `${window.innerWidth} x ${window.innerHeight}px | ${orientation} | ${mode}`;
+    tip.append(btn, pop);
+
+    // Place the pop-up next to the icon, kept inside the screen (computers only)
+    function position() {
+        if (window.matchMedia("(hover: none)").matches) return;   // CSS centres it on touch screens
+        const r = btn.getBoundingClientRect();
+        const w = Math.min(360, window.innerWidth * 0.92);
+        const h = 268;                                            // map height 260 + 8 bridge
+        const above = r.bottom + h > window.innerHeight && r.top - h > 0;
+        pop.classList.toggle("above", above);
+        pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
+        pop.style.top = (above ? r.top - h : r.bottom) + "px";
     }
 
-    update();
-    window.addEventListener("resize", update);
-    window.addEventListener("orientationchange", update);
-})();
+    function show() {
+        if (!frame.getAttribute("src")) {                         // load the map only the first time it's wanted
+            frame.src = `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+        }
+        position();
+    }
+
+    tip._position = position;
+    tip.addEventListener("mouseenter", show);                     // hover: CSS shows it, this loads and places it
+
+    btn.addEventListener("click", () => {                         // click or tap: pin open / unpin
+        const pinned = tip.classList.toggle("pinned");
+        btn.setAttribute("aria-expanded", String(pinned));
+        if (pinned) show();
+    });
+});
+
+function closeMaps(except) {
+    document.querySelectorAll(".map-tip.pinned").forEach((t) => {
+        if (t === except) return;
+        t.classList.remove("pinned");
+        t.querySelector(".map-btn").setAttribute("aria-expanded", "false");
+    });
+}
+
+// Press or tap anywhere outside a pinned map to close it
+document.addEventListener("pointerdown", (e) => closeMaps(e.target.closest(".map-tip")));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMaps(null); });
+
+// While a map is pinned, keep it beside its icon as the page scrolls or resizes
+function repositionMaps() {
+    document.querySelectorAll(".map-tip.pinned").forEach((t) => t._position());
+}
+window.addEventListener("scroll", repositionMaps, { passive: true });
+window.addEventListener("resize", repositionMaps);
+
+// // ---- TEMPORARY: size readout for experimenting. Delete this whole block when done. ----
+// (function () {
+//     const badge = document.createElement("div");
+//     badge.style.cssText =
+//         "position:fixed; bottom:8px; left:50%; transform:translateX(-50%);" +
+//         "padding:6px 12px; border-radius:6px; background:rgba(0,0,0,0.75);" +
+//         "color:#fff; font:13px/1.4 monospace; z-index:99999; pointer-events:none;" +
+//         "white-space:nowrap;";
+//     document.body.appendChild(badge);
+
+//     // The same conditions your CSS uses, so the label matches what the CSS is doing
+//     const landscapePhone = window.matchMedia("(orientation: landscape)");
+//     const computer = window.matchMedia("(min-width: 801px)");
+
+//     function update() {
+//         let mode = "phone portrait";
+//         if (landscapePhone.matches) mode = "phone landscape"; 
+//         if (computer.matches) mode = "computer";
+
+//         const orientation = window.innerHeight >= window.innerWidth ? "portrait" : "landscape";
+//         badge.textContent =
+//             `${window.innerWidth} x ${window.innerHeight}px | ${orientation} | ${mode}`;
+//     }
+
+//     update();
+//     window.addEventListener("resize", update);
+//     window.addEventListener("orientationchange", update);
+// })();
