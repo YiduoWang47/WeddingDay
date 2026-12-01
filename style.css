@@ -317,12 +317,12 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         transform: rotate(16deg); 
     }
     .floater-3 { 
-        top: 24vh; 
+        top: 20vh; 
         right: 18vw; 
         transform: rotate(-5deg); 
     }
     .floater-4 { 
-        bottom: 32vh; 
+        bottom: 36vh; 
         right: 17vw; 
         transform: rotate(5deg); 
     }
@@ -419,13 +419,20 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         z-index: 10;                         /* above the photos */
         transition: transform 0.35s ease;
     }
+    
+    .floaters-arrow-icon {
+        display: inline-block;               /* transforms don't apply to inline elements */
+        transition: transform 0.35s ease;
+    }
 
-    /* Photos showing: arrow points right ("slide away"). Collapsed: it points left ("bring back"). */
-    .floaters:not(.collapsed) .floaters-arrow { transform: rotate(180deg); }
+    /* Photos showing: the arrow points right ("slide away"). Collapsed: it points left. */
+    .floaters:not(.collapsed) .floaters-arrow-icon {
+        transform: rotate(180deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .floater, .floaters-arrow { transition: none; }
+    .floater, .floaters-arrow-icon { transition: none; }
 }
 
 /* ---------- Mobile: sidebar slides out from the left ---------- */

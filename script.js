@@ -40,7 +40,10 @@ if (floatersEl && heroEl) {
     const arrow = document.createElement("button");
     arrow.type = "button";
     arrow.className = "floaters-arrow";
-    arrow.textContent = "\u2039";            // ‹
+    const arrowIcon = document.createElement("span");
+    arrowIcon.className = "floaters-arrow-icon";
+    arrowIcon.textContent = "\u2039";            // ‹
+    arrow.appendChild(arrowIcon);
     arrow.tabIndex = -1;                     // decorative, so keep it out of the keyboard order
     arrow.setAttribute("aria-label", "Show or hide photos");
     floatersEl.appendChild(arrow);
