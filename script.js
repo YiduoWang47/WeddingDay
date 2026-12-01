@@ -40,10 +40,14 @@ if (floatersEl && heroEl) {
     const arrow = document.createElement("button");
     arrow.type = "button";
     arrow.className = "floaters-arrow";
-    const arrowIcon = document.createElement("span");
-    arrowIcon.className = "floaters-arrow-icon";
-    arrowIcon.textContent = "\u2039";            // ‹
-    arrow.appendChild(arrowIcon);
+    // const arrowIcon = document.createElement("span");
+    // arrowIcon.className = "floaters-arrow-icon";
+    // arrowIcon.textContent = "\u2039";            // ‹
+    // arrow.appendChild(arrowIcon);
+    arrow.innerHTML =
+    '<svg class="floaters-arrow-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' +
+    '<polyline points="16,5 8,12 16,19" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     arrow.tabIndex = -1;                     // decorative, so keep it out of the keyboard order
     arrow.setAttribute("aria-label", "Show or hide photos");
     floatersEl.appendChild(arrow);
