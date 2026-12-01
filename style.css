@@ -587,3 +587,66 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     }
     .map-pop iframe { height: min(60vh, 360px); }
 }
+
+.gallery {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Gallery for dress code */
+
+.gallery-track {
+    flex: 1;
+    min-width: 0;                      /* lets the track shrink so it scrolls instead of stretching the page */
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;     /* each swipe settles with a photo lined up */
+    scrollbar-width: none;             /* hide the scrollbar; the arrows do the job */
+}
+.gallery-track::-webkit-scrollbar { display: none; }
+
+.gallery-item {
+    flex: 0 0 auto;
+    width: 180px;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gallery-item figcaption {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--stone);
+}
+
+.gallery-arrow {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--mist);
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.gallery-arrow:disabled { opacity: 0.25; cursor: default; }
+
+@media (max-width: 800px) {
+    .gallery-arrow { width: 32px; height: 32px; }
+    .gallery-item { width: 150px; }
+}

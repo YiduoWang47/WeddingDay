@@ -204,6 +204,40 @@ function repositionMaps() {
 window.addEventListener("scroll", repositionMaps, { passive: true });
 window.addEventListener("resize", repositionMaps);
 
+// ---- Photo galleries: arrows scroll one photo at a time ----
+document.querySelectorAll(".gallery").forEach((gallery) => {
+    const track = gallery.querySelector(".gallery-track");
+    const prev = gallery.querySelector(".gallery-prev");
+    const next = gallery.querySelector(".gallery-next");
+
+    function step() {                                    // one photo's width plus the gap between photos
+        const item = track.querySelector(".gallery-item");
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return item.getBoundingClientRect().width + gap;
+    }
+
+    function scrollByPhoto(direction) {
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollBy({ left: direction * step(), behavior: calm ? "auto" : "smooth" });
+    }
+
+    function update() {                                  // grey out an arrow when there's nothing further that way
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    }
+
+    prev.addEventListener("click", () => scrollByPhoto(-1));
+    next.addEventListener("click", () => scrollByPhoto(1));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    // A closed <details> has no size, so measure again when it opens
+    const details = gallery.closest("details");
+    if (details) details.addEventListener("toggle", update);
+
+    update();
+});
+
 // // ---- TEMPORARY: size readout for experimenting. Delete this whole block when done. ----
 // (function () {
 //     const badge = document.createElement("div");
