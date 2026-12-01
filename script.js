@@ -114,7 +114,7 @@ document.querySelectorAll(".map-tip").forEach((tip) => {
         pop.classList.add("text-pop");
         const box = document.createElement("span");
         box.className = "map-pop-text";
-        box.textContent = text;
+        box.innerHTML = text;
         pop.appendChild(box);
     } else {
         frame = document.createElement("iframe");
