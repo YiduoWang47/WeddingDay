@@ -32,25 +32,25 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach((s) => observer.observe(s));
 
-// ---- Polaroid strip (phone portrait): slides away once you scroll past the header ----
-const strip = document.querySelector(".floater");
+// ---- Floaters (phone portrait): slide away once you scroll past the header ----
+const floatersEl = document.querySelector(".floaters");
 const heroEl = document.querySelector(".hero");
 
-if (strip && heroEl) {
+if (floatersEl && heroEl) {
     const arrow = document.createElement("button");
     arrow.type = "button";
-    arrow.className = "strip-arrow";
+    arrow.className = "floaters-arrow";
     arrow.textContent = "\u2039";            // ‹
-    arrow.tabIndex = -1;                     // the strip is decorative, so keep it out of the keyboard order
+    arrow.tabIndex = -1;                     // decorative, so keep it out of the keyboard order
     arrow.setAttribute("aria-label", "Show or hide photos");
-    strip.appendChild(arrow);
+    floatersEl.appendChild(arrow);
 
-    // Tapping the arrow opens or closes the strip by hand
-    arrow.addEventListener("click", () => strip.classList.toggle("collapsed"));
+    // Tapping the arrow opens or closes the photos by hand
+    arrow.addEventListener("click", () => floatersEl.classList.toggle("collapsed"));
 
-    // Close when less than 25% of the header is still on screen, reopen when it's back
+    // Collapse when less than 25% of the header is still on screen, reopen when it's back
     new IntersectionObserver(([entry]) => {
-        strip.classList.toggle("collapsed", entry.intersectionRatio < 0.25);
+        floatersEl.classList.toggle("collapsed", entry.intersectionRatio < 0.25);
     }, { threshold: [0.25] }).observe(heroEl);
 }
 

@@ -302,54 +302,6 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     transform: none;
 }
 
-/* This should only be applied to phone mode, portrait */
-.strip-arrow { display: none; }
-
-@media (orientation: portrait) and (max-width: 800px) {
-
-    .floater {
-        display: block;                      /* shows the cluster on phones */
-        right: 0;                            /* flush against the right edge */
-        top: 28vh;
-        width: 32vw;                         /* the strip's width; make it smaller or larger here */
-        transition: transform 0.35s ease;
-    }
-
-    /* Collapsed: slid off the screen to the right (the extra 16px hides the tilted corners) */
-    .floater.collapsed {
-        transform: translateX(calc(100% + 16px));
-    }
-
-    /* The arrow tab is attached to the strip's left edge */
-    .strip-arrow {
-        display: block;
-        position: absolute;
-        right: 100%;
-        top: calc(50% - 22px);
-        width: 28px;
-        height: 44px;
-        padding: 0;
-        border: 0;
-        border-radius: 8px 0 0 8px;
-        background: rgba(36, 59, 47, 0.85);
-        color: var(burgundy);
-        font-size: 28px;
-        line-height: 40px;
-        cursor: pointer;
-        pointer-events: auto;                /* the cluster itself ignores touches; the arrow doesn't */
-        transition: transform 0.35s ease;
-    }
-
-    .floater:not(.collapsed) .strip-arrow { transform: rotate(180deg); }   /* points right: "slide away" */
-    .floater.collapsed .strip-arrow       { transform: translateX(-16px); } /* points left: "bring back"; the shift cancels the extra 16px */
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .floater, .strip-arrow { transition: none; }
-}
-
-
-
 /* Computer: the sidebar is visible, so start the top-left photo just beyond it */
 @media (min-width: 801px) {
     .floater { width: clamp(140px, 14vw, 320px); padding: 8px; }
@@ -370,7 +322,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         transform: rotate(-5deg); 
     }
     .floater-4 { 
-        bottom: 30vh; 
+        bottom: 32vh; 
         right: 17vw; 
         transform: rotate(5deg); 
     }
@@ -430,6 +382,50 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 
 @media (min-width: 1920px) {
     html {font-size: 120%}
+}
+
+/* ---------- Floaters slide away on phone portrait ---------- */
+.floaters-arrow { display: none; }           /* the arrow tab exists only in this mode */
+
+@media (orientation: portrait) and (max-width: 800px) {
+
+    .floater {
+        transition: translate 0.35s ease;
+    }
+
+    /* Collapsed: every .floater slides off to the right. .corner is not touched. */
+    .floaters.collapsed .floater {
+        translate: 100vw 0;
+    }
+
+    /* The arrow tab, fixed to the right edge of the screen */
+    .floaters-arrow {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        margin-top: -22px;
+        width: 28px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px 0 0 8px;
+        background: var(--burgundy);
+        color: var(--pinkmist);
+        font-size: 28px;
+        line-height: 40px;
+        cursor: pointer;
+        pointer-events: auto;                /* .floaters ignores touches, so the arrow turns them back on */
+        z-index: 10;                         /* above the photos */
+        transition: transform 0.35s ease;
+    }
+
+    /* Photos showing: arrow points right ("slide away"). Collapsed: it points left ("bring back"). */
+    .floaters:not(.collapsed) .floaters-arrow { transform: rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floater, .floaters-arrow { transition: none; }
 }
 
 /* ---------- Mobile: sidebar slides out from the left ---------- */
