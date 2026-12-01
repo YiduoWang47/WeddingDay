@@ -353,6 +353,8 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 
 /* Computer, portrait */
 @media (orientation: portrait) and (min-width: 801px) {
+    h4 { font-size: 1.5rem; }
+
     .floater-1 { 
         top: 10vh; 
         right: 5vw; 
@@ -388,7 +390,8 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 .floaters-arrow { display: none; }           /* the arrow tab exists only in this mode */
 
 @media (orientation: portrait) and (max-width: 800px) {
-
+    h4 { font-size: 1.5rem; }
+    
     .floater {
         transition: translate 0.35s ease;
     }
