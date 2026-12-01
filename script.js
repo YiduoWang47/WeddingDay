@@ -32,6 +32,28 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach((s) => observer.observe(s));
 
+// ---- Polaroid strip (phone portrait): slides away once you scroll past the header ----
+const strip = document.querySelector(".floater");
+const heroEl = document.querySelector(".hero");
+
+if (strip && heroEl) {
+    const arrow = document.createElement("button");
+    arrow.type = "button";
+    arrow.className = "strip-arrow";
+    arrow.textContent = "\u2039";            // ‹
+    arrow.tabIndex = -1;                     // the strip is decorative, so keep it out of the keyboard order
+    arrow.setAttribute("aria-label", "Show or hide photos");
+    strip.appendChild(arrow);
+
+    // Tapping the arrow opens or closes the strip by hand
+    arrow.addEventListener("click", () => strip.classList.toggle("collapsed"));
+
+    // Close when less than 25% of the header is still on screen, reopen when it's back
+    new IntersectionObserver(([entry]) => {
+        strip.classList.toggle("collapsed", entry.intersectionRatio < 0.25);
+    }, { threshold: [0.25] }).observe(heroEl);
+}
+
 // ---- Countdown ----
 // The moment the ceremony starts. The part after the time is the UTC offset
 // where the wedding is held: +10:00 for Sydney standard time, +11:00 for

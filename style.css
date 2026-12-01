@@ -188,9 +188,9 @@ h3 {
 }
 h4 { 
     font-family: "Jost", system-ui, sans-serif;
-    font-size: 1.25rem;
+    font-size: 2rem;
     font-weight: 400;
-    margin: 8px 0 0px; 
+    margin: 8px 0 24px; 
     color: var(--burgundy); 
 }
 
@@ -301,6 +301,53 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     bottom: 5vh;
     transform: none;
 }
+
+/* This should only be applied to phone mode, portrait */
+.strip-arrow { display: none; }
+
+@media (orientation: portrait) and (max-width: 800px) {
+
+    .floater {
+        display: block;                      /* shows the cluster on phones */
+        right: 0;                            /* flush against the right edge */
+        top: 28vh;
+        width: 32vw;                         /* the strip's width; make it smaller or larger here */
+        transition: transform 0.35s ease;
+    }
+
+    /* Collapsed: slid off the screen to the right (the extra 16px hides the tilted corners) */
+    .floater.collapsed {
+        transform: translateX(calc(100% + 16px));
+    }
+
+    /* The arrow tab is attached to the strip's left edge */
+    .strip-arrow {
+        display: block;
+        position: absolute;
+        right: 100%;
+        top: calc(50% - 22px);
+        width: 28px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px 0 0 8px;
+        background: rgba(36, 59, 47, 0.85);
+        color: var(burgundy);
+        font-size: 28px;
+        line-height: 40px;
+        cursor: pointer;
+        pointer-events: auto;                /* the cluster itself ignores touches; the arrow doesn't */
+        transition: transform 0.35s ease;
+    }
+
+    .floater:not(.collapsed) .strip-arrow { transform: rotate(180deg); }   /* points right: "slide away" */
+    .floater.collapsed .strip-arrow       { transform: translateX(-16px); } /* points left: "bring back"; the shift cancels the extra 16px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floater, .strip-arrow { transition: none; }
+}
+
 
 
 /* Computer: the sidebar is visible, so start the top-left photo just beyond it */
