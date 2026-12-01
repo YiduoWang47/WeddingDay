@@ -323,14 +323,14 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         transform: rotate(-5deg); 
     }
     .floater-4 { 
-        bottom: 28vh; 
-        right: 15vw; 
+        bottom: 30vh; 
+        right: 17vw; 
         transform: rotate(5deg); 
     }
     .floater-5 { 
-        bottom: 24vh; 
-        right: 10vw; 
-        transform: rotate(2deg); 
+        bottom: 25vh; 
+        right: 9vw; 
+        transform: rotate(3deg); 
     }
     .floater-6 { 
         bottom: 15vh; 

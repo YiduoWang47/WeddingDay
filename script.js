@@ -92,20 +92,36 @@ document.addEventListener("pointerdown", (e) => {
 document.querySelectorAll(".map-tip").forEach((tip) => {
     const start = tip.dataset.start;
     const place = tip.dataset.dest;
+    const text = tip.dataset.text;
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "map-btn";
     btn.textContent = "\u{1F5FA}\uFE0F";
-    btn.setAttribute("aria-label", `Show map: ${place}`);
+    btn.setAttribute("aria-label", text ? `Show note: ${text}` : `Show map: ${place}`);
     btn.setAttribute("aria-expanded", "false");
 
     const pop = document.createElement("span");
     pop.className = "map-pop";
-    const frame = document.createElement("iframe");
-    frame.title = `Map of ${place}`;
-    frame.referrerPolicy = "no-referrer-when-downgrade";
-    pop.appendChild(frame);
+
+    // const frame = document.createElement("iframe");
+    // frame.title = `Map of ${place}`;
+    // frame.referrerPolicy = "no-referrer-when-downgrade";
+    // pop.appendChild(frame);
+
+    let frame = null;
+    if (text) {
+        pop.classList.add("text-pop");
+        const box = document.createElement("span");
+        box.className = "map-pop-text";
+        box.textContent = text;
+        pop.appendChild(box);
+    } else {
+        frame = document.createElement("iframe");
+        frame.title = `Map of ${place}`;
+        frame.referrerPolicy = "no-referrer-when-downgrade";
+        pop.appendChild(frame);
+    }
 
     tip.append(btn, pop);
 
@@ -122,7 +138,8 @@ document.querySelectorAll(".map-tip").forEach((tip) => {
     }
 
     function show() {
-        if (!frame.getAttribute("src")) {                         // load the map only the first time it's wanted
+        // if (!frame.getAttribute("src")) {                         // load the map only the first time it's wanted
+        if (frame && !frame.getAttribute("src")) {
             // frame.src = `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
             frame.src = `https://www.google.com/maps?saddr=${encodeURIComponent(start)}&daddr=${encodeURIComponent(place)}&output=embed`;
         }
