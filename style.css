@@ -186,6 +186,13 @@ h3 {
     margin: 36px 0 4px; 
     color: var(--burgundy); 
 }
+h4 { 
+    font-family: "Jost", system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin: 8px 0 0px; 
+    color: var(--burgundy); 
+}
 
 .map {
     display: block;
