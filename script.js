@@ -90,7 +90,8 @@ document.addEventListener("pointerdown", (e) => {
 
 // ---- Map pop-ups: <span class="map-tip" data-map="Place name or address"></span> ----
 document.querySelectorAll(".map-tip").forEach((tip) => {
-    const place = tip.dataset.map;
+    const start = tip.dataset.start;
+    const place = tip.dataset.dest;
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -122,7 +123,8 @@ document.querySelectorAll(".map-tip").forEach((tip) => {
 
     function show() {
         if (!frame.getAttribute("src")) {                         // load the map only the first time it's wanted
-            frame.src = `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+            // frame.src = `https://www.google.com/maps?q=${encodeURIComponent(place)}&output=embed`;
+            frame.src = `https://www.google.com/maps?saddr=${encodeURIComponent(start)}&daddr=${encodeURIComponent(place)}&output=embed`;
         }
         position();
     }
