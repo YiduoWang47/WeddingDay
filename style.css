@@ -367,7 +367,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         right: 5vw; 
     }
     .floater-4 { 
-        bottom: 38vh; 
+        bottom: 40vh; 
         right: 5vw; 
     }    
     .floater-5 { 
@@ -375,7 +375,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
         right: 3vw; 
     }
     .floater-6 { 
-        bottom: 18vh; 
+        bottom: 16vh; 
         right: 5vw; 
     }    
     section{max-width: 60vw; }
