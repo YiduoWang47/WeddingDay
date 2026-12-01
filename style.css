@@ -610,7 +610,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 
 .gallery-item {
     flex: 0 0 auto;
-    width: 180px;
+    width: 360px;
     margin: 0;
     scroll-snap-align: start;
 }
