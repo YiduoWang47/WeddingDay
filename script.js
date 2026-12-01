@@ -113,8 +113,8 @@ document.querySelectorAll(".map-tip").forEach((tip) => {
     function position() {
         if (window.matchMedia("(hover: none)").matches) return;   // CSS centres it on touch screens
         const r = btn.getBoundingClientRect();
-        const w = Math.min(360, window.innerWidth * 0.92);
-        const h = 268;                                            // map height 260 + 8 bridge
+        const w = pop.offsetWidth || 560;
+        const h = pop.offsetHeight || 408; // the magic number for max height in style is 400. 8px bridge. 
         const above = r.bottom + h > window.innerHeight && r.top - h > 0;
         pop.classList.toggle("above", above);
         pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";

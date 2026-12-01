@@ -480,7 +480,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     display: none;                   /* hidden until hovered or pinned */
     position: fixed;                 /* JavaScript sets left and top */
     z-index: 60;                     /* above the sidebar, photos and menu button */
-    width: min(360px, 92vw);
+    width: min(560px, 92vw);
     padding-top: 8px;                /* an invisible bridge, so moving the mouse from icon to map doesn't close it */
 }
 .map-pop.above { padding-top: 0; padding-bottom: 8px; }   /* used when there's no room below the icon */
@@ -488,7 +488,7 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 .map-pop iframe {
     display: block;
     width: 100%;
-    height: 260px;
+    height: min(400px, 40vh);
     border: 0;
     border-radius: 6px;
     background: #fff;
