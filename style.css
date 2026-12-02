@@ -209,6 +209,14 @@ details { border-bottom: 1px solid rgba(36, 59, 47, 0.2); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 500; }
 details p { margin: 10px 0 0; color: var(--burgundy); }
 
+.lang-switch { margin: 0 0 28px; }
+
+/* More specific than ".sidebar a", so these override it */
+.sidebar .lang-switch a {
+    display: inline;
+    padding: 0;
+    border-bottom: none;
+}
 
 /* ---------- Floating photos (fixed: they don't move when scrolling) ---------- */
 
