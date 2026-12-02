@@ -2,7 +2,7 @@
 
 const toggle = document.getElementById("nav-toggle");
 const sidebar = document.getElementById("sidebar");
-const links = sidebar.querySelectorAll("nav a[href^="#"]");
+const links = sidebar.querySelectorAll('nav a[href^="#"]');
 
 // ---- Mobile: open / close the sidebar ----
 function setMenu(open) {
