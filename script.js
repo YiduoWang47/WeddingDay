@@ -1,6 +1,8 @@
+
+
 const toggle = document.getElementById("nav-toggle");
 const sidebar = document.getElementById("sidebar");
-const links = sidebar.querySelectorAll("nav a");
+const links = sidebar.querySelectorAll("nav a[href^="#"]");
 
 // ---- Mobile: open / close the sidebar ----
 function setMenu(open) {
@@ -19,7 +21,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---- Highlight the section currently in view ----
-const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
+const sections = [...links].map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
