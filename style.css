@@ -348,7 +348,10 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     }
 
     .corner-tl,
-    .corner-br { --png-w: 25vw; }
+    .corner-br { 
+        --png-w: 25vw; 
+        width: var(--png-w);
+    }
     
     .corner-tl {
         top: 20px;
