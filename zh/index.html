@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wedding</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Mobile only: opens/closes the sidebar. Three lines turn into a cross. -->
+    <button type="button" id="nav-toggle" class="nav-toggle"
+            aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- Always visible on desktop; slides in from the left on mobile -->
+    <aside id="sidebar" class="sidebar">
+        <a href="#top" class="sidebar-title">Jack &amp; Christine</a>
+
+        <nav>
+            <ul>
+                <li>中文|<a href="../index.html">English</a></li>
+                <li><a href="#journey">Our Journey</a></li>
+                <li><a href="#date">Schedule</a></li>
+                <li><a href="#maps">Maps and Travel</a></li>
+                <!-- <li><a href="#dress">Dress Code</a></li> -->
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <a href="#top" class="back-to-top">回到顶端</a>
+    </aside>
+
+    <main id="top" class="main">
+
+        <img class="corner corner-tl" src="images/floral_tl.png" alt="">
+
+        <header class="hero">
+            <h1>Jack &amp; Christine</h1>
+            <h4>are getting married!</h4>
+            <p class="hero-date">Saturday 20th February 2027</p>
+            <div id="countdown" class="countdown" role="timer">
+                <div class="cd-unit"><span id="cd-days">--</span><small>days</small></div>
+                <div class="cd-unit"><span id="cd-hours">--</span><small>hours</small></div>
+                <div class="cd-unit"><span id="cd-minutes">--</span><small>minutes</small></div>
+                <div class="cd-unit"><span id="cd-seconds">--</span><small>seconds</small></div>
+            </div>
+            <p id="countdown-done" class="countdown-done" hidden>Today is the day!</p>
+        </header>
+
+        <section id="journey">
+            <h2>Our Journey</h2>
+            <p>It all started with a spontaneous first date — something a little out of character, but one of those super random events that needed to happen to get to where we are today.</p>
+
+            <p>One date, turned into two, and over the course of the year, we got to know each other through countless dates, endless conversations sitting on a street bench next to a hobo, asking each other increasingly unhinged questions, discovering new restaurants around Sydney and travelling to new places together. </p>
+
+            <p>Somewhere along the way, between shared meals and spontaneous adventures, we realised that our favourite part of exploring the world was having each other along for the journey.</p>
+
+            <p>Then, on a rainy afternoon in Wuxi, came the next chapter. With a little towel folded into a perfect square, he got down on one knee and popped the question.</p>
+
+            <p>And now, here we are — ready to begin our greatest adventure yet.</p>
+        </section>
+
+        <section id="date">
+            <h2>Schedule</h2>
+            <p><strong>Ceremony</strong><br/>
+                Location: Palace Rose Garden at Sydney Royal Botanic Garden<br/>
+                Date: February 20th, 2027<br/>
+                Time: Please arrive at 2:00pm, for a 2:20pm start.</p>
+            <p><strong>Photos and Regreshments</strong><br/>
+                Location: Palace Rose Garden at Sydney Royal Botanic Garden<br/>
+                Date: February 20th, 2027<br/>
+                Time: 3:30pm, after the ceremony.</p>
+            <p><strong>Reception</strong><br/>
+                Location:Sky Phoenix Restaurant Sydney<br/> 
+                Shop 6001 (Level 6/Westfield) 188 Pitt St, Sydney NSW 2000<br/>
+                Date: February 20th, 2027 <br/>
+                Time: Please start arriving from 6:00pm for a 6:30pm start.</p>
+        </section>
+
+        <section id="maps">
+            <h2>Maps and Travel</h2>
+
+            <h3><strong>Ceremony:</strong><br/>Palace Rose Garden and Pavilion, Royal Botanic Garden</h3>
+            <iframe class="map" title="Map of the ceremony venue" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Palace+Rose+Garden+and+Pavilion&output=embed"></iframe>
+            <p><strong>Public Transport to Rose Garden:</strong><br/>
+                <strong>&#x1F686; Train Station:</strong><br/>
+                Martin Place: 5 min walk to Rose Garden<span class="map-tip" data-start="Martin Place Train Station" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Circular Quay: 10 min walk to Rose Garden<span class="map-tip" data-start="Circular Quay Train Station" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Wynyard: 10 min walk to Rose Garden<span class="map-tip" data-start="Wynyard Train Station" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                <strong>&#x1F68B; Light Rail Station:</strong><br/>
+                Circular Quay: 11 min walk to Rose Garden<span class="map-tip" data-start="Circular Quay Light Rail" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Bridge Street: 11 min walk to Rose Garden<span class="map-tip" data-start="Bridge Street Light Rail" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Wynyard: 12 min walk to Rose Garden<span class="map-tip" data-start="Wynyard Light Rail" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                <strong>&#x1F68C; Bus Stop:</strong><br/>
+                Martin Place Station, Elizabeth St: 6 min walk to Rose Garden<span class="map-tip" data-start="Martin Place Station, Elizabeth St, Stand C" data-dest="Palace Rose Garden and Pavilion"></span></p>
+
+            <h3><strong>Reception:</strong><br/>Sky Phoenix, Westfield Sydney</h3>
+            <iframe class="map" title="Map of the reception venue" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://www.google.com/maps?q=Sky+Phoenix&output=embed"></iframe>
+            <p><strong>Public Transport to Sky Phoenix:</strong><br/>
+                <strong>&#x1F686; Train Station:</strong><br/>
+                St James: 4 min walk to Sky Phoenix<span class="map-tip" data-start="St James Train Station" data-dest="Sky Phoenix"></span><br/>
+                Town Hall: 7 min walk to Sky Phoenix<span class="map-tip" data-start="Town Hall Train Station" data-dest="Sky Phoenix"></span><br/>
+                Wynyard: 10 min walk to Sky Phoenix<span class="map-tip" data-start="Wynyard Train Station" data-dest="Sky Phoenix"></span><br/>
+                <strong>&#x1F68B; Light Rail Station:</strong><br/>
+                QVB: 7 min walk to Sky Phoenix<span class="map-tip" data-start="QVB Light Rail" data-dest="Sky Phoenix"></span><br/>
+                <strong>&#x1F68C; Bus Stop:</strong><br/>
+                St James Station, Elizabeth St: 6 min walk to Sky Phoenix<span class="map-tip" data-start="St James Station, Elizabeth St, Stand C" data-dest="Sky Phoenix"></span></p>
+
+            <h3><strong>Parking in Sydney CBD:</strong></h3>
+            <iframe class="map map-small" title="Map of the Parkhouse Carpark" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Wilson+Parking+Parkhouse&output=embed"></iframe>
+            <p><strong>Parkhouse:</strong> 187 Macquarie St, Sydney NSW 2000<br/>
+                Distance to Rose Garden: 3 min<span class="map-tip" data-start="Wilson Parking Parkhouse" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Distance to Sky Phoenix: 11 min<span class="map-tip" data-start="Wilson Parking Parkhouse" data-dest="Sky Phoenix"></span><br/>
+                Pricing: Weekend rate $34 per exit (online prepay $26.75 - $29.75, varies on demand) <a href="https://www.wilsonparking.com.au/parking-locations/new-south-wales/cbd-sydney-north/parkhouse-car-park/">Info</a>
+            </p>
+            <iframe class="map map-small" title="Map of the Hudson House Carpark" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Wilson+Parking+Hudson+House&output=embed"></iframe>
+            <p><strong>Hudson House:</strong> 131 Macquarie St, Sydney NSW 2000<br/>
+                Distance to Rose Garden: 3 min<span class="map-tip" data-start="Wilson Parking Hudson House" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Distance to Sky Phoenix: 15 min<span class="map-tip" data-start="Wilson Parking Hudson House" data-dest="Sky Phoenix"></span><br/>
+                Pricing: Weekend rate $35 per exit <a href="https://www.wilsonparking.com.au/parking-locations/new-south-wales/cbd-sydney-north/hudson-house-car-park/">Info</a>
+            </p>
+            <iframe class="map map-small" title="Map of the Westfield Carpark" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=135+King+Street+Sydney+NSW&output=embed"></iframe>
+            <p><strong>Westfield Sydney:</strong> 135 King Street, Sydney NSW 2000<br/>
+                Distance to Rose Garden: 11 min<span class="map-tip" data-start="135 King Street, Sydney NSW" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Distance to Sky Phoenix: Just a lift<span class="map-tip" data-text="<em>I can see yet without spectacles, and I see no such map.</em>"></span><br/>
+                Pricing: Weekend rate $35 for up to 3 hours, $45 for above. <strong>When dining with Sky Phoenix,</strong> $15 Valet Parking after 6 pm <a href="https://www.westfield.com.au/sydney/parking/">Info</a>
+            </p>
+            <iframe class="map map-small" title="Map of Piccadilly Carpark" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Times+Parking+Piccadilly+Sydney+Car+Park&output=embed"></iframe>
+            <p><strong>Piccadilly:</strong> 137 Castlereagh St, Sydney NSW 2000<br/>
+                Distance to Rose Garden: 13 min<span class="map-tip" data-start="Times Parking Piccadilly, Sydney Car Park" data-dest="Palace Rose Garden and Pavilion"></span><br/>
+                Distance to Sky Phoenix: 4 min<span class="map-tip" data-start="Times Parking Piccadilly, Sydney Car Park" data-dest="Sky Phoenix"></span><br/>
+                Pricing: $30 for up to 3 hours, $60 for up to 6 hours, and $90 for above <a href="https://www.secureparking.com.au/en-au/car-parks/australia/nsw/piccadilly-sydney-car-park/?utm_source=googlebusiness&utm_medium=websitelink&utm_campaign=NSW+Piccadilly,+Sydney+Car+Park+Sydney">Info</a>
+            </p>
+        </section>
+
+        <!-- <section id="dress">
+            <h2>Dress Code</h2>
+            <p>[HI JACK, CAN YOU PLEASE DELETE THIS SECTION? I HAVE MERGED IT INTO FAQ -- DIDN'T WANT TO ACCIDENTALLY DELETE IMPORTANT HTML e.g. Semi-formal. Describe what to wear, and any colours to avoid.]</p>
+        </section> -->
+
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <details>
+                <summary>Can I bring a plus-one?</summary>
+                <p>Due to logistics, we are only able to accomodate those guests formally invited on your wedding invitation. HOWEVER, if you've since met a special someone who you foresee to spend the rest of your life with, please reach out to one of us. We cannot possibly let your future life partner miss our special day!</p>
+            </details>
+            <details>
+                <summary>Are children welcome?</summary>
+                <p>Absolutely! Your family is our family, but please let us know in advance if you haven't already RSVP'ed for them, so we can save them a spot! FYI, reception will be in Chinese Banquet Style with a set menu, so if their taste profile is too advanced for us and they require fresh milk from the human bosom or prestige-brand pumpkin puree, please prepare for them accordingly.</p>
+            </details>
+            <details>
+                <summary>Can I change my RSVP?</summary>
+                <p>If you need to modify your RSVP for any reason, please contact us as soon as possible.</p>
+            </details>
+            <details>
+                <summary>What is the dress code?</summary>
+                <p>Formal, semi-formal to cocktail are all appropriate.<br/>Something that does not sacrifice comfort or breathability while being proper would be perfect, as we are in Sydney Summer and we have an outdoor ceremony. We would recommend against something too loud, for the apparel shall be sufficient to proclaim the man.</p>
+                <p>And of course, <strong>avoid wearing white.</strong></p>
+                <p>Courtesy of ChatGPT, we provide the following visual guide below for your reference.</p>
+                <div class="gallery">
+                <button type="button" class="gallery-arrow gallery-prev" aria-label="Previous photo">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <polyline points="16,5 8,12 16,19" fill="none" stroke="currentColor"
+                                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="gallery-track" tabindex="0" role="region" aria-label="Photos">
+                    <figure class="gallery-item">
+                        <img src="dresscode/DressCode0.png" alt="Formal attire for wedding attendance" loading="lazy">
+                        <figcaption>Formal Attire</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="dresscode/DressCode1.png" alt="Smart attire for wedding attendance" loading="lazy">
+                        <figcaption>Smart Casual Attire</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="dresscode/DressCode2.png" alt="Casual attire for wedding attendance" loading="lazy">
+                        <figcaption>Casual Attire</figcaption>
+                    </figure>
+                </div>
+
+                <button type="button" class="gallery-arrow gallery-next" aria-label="Next photo">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <polyline points="8,5 16,12 8,19" fill="none" stroke="currentColor"
+                                  stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            </details>
+            <details>
+                <summary>What is the best way to get there?</summary>
+                <p>We have curated a short guide <a href="#maps">above</a> regarding locations, public transport and parking around our ceremony and reception venues, for your convenience.</p>
+            </details>
+            <details>
+                <summary>What's happening between the Ceremony and Reception?</summary>
+                <p>We will have group photos and light refreshments once the ceremony concludes, so please stick around for the fun!</p>
+                <p>The ceremony area (Palace Rose Garden) shall be cleared by 4:30pm. You are welcome to explore the rest of the Royal Botanic Garden, or enjoy one of the cafes in the area. If you enjoy shopping, you can check out the Westfield or boutique stores. If you want to make your way towards the reception venue but want to hang around somewhere, we are also only a very short walk from Hyde Park. </p>
+                <p>We are in the CBD of Sydney, and the world is your oyster! </p>
+                <p>For the reception at Sky Phoenix, we welcome guests to arrive at 6:00pm.
+                If you are driving, please note that your valet parking at Westfield can only be validated for a flat $15 for the whole evening IF you arrive after 6:00pm.</p>
+            </details>
+            <details>
+                <summary>Is there a gifts registry?</summary>
+                <p>Your presence is the greatest gift of all. Should you wish to make a contribution to our next chapter or write us a heartfelt card, we will have a wishing well on the day.</p>
+            </details>
+            <details>
+                <summary>Are pictures allowed during the wedding ceremony and/or reception?</summary>
+                <p>Photos and videos are certainly welcome, but we would prefer our guests to be truly in the moment and enjoy the experience with us on this special day. We will have dedicated photographers on the day to capture the memories, and to release iPad ninjas from the duty of standing during the ceremony.</p>
+            </details>
+<!--             <details>
+                <summary>Who can I contact on the day?</summary>
+                <p>Jessica/Belinda?</p>
+            </details> -->
+
+
+        </section>
+
+        <div class="page-end"></div>
+
+    </main>
+
+    <!-- Decorative photos, fixed in place while the page scrolls.
+         Add your own images to an /images folder with these names. -->
+    <div class="floaters" aria-hidden="true">
+        <img class="corner corner-br" src="images/floral_br.png" alt="">
+        <img class="floater floater-1" src="images/image1.png" alt="">
+        <img class="floater floater-2" src="images/image2.png" alt="">
+        <img class="floater floater-3" src="images/image3.png" alt="">
+        <img class="floater floater-4" src="images/image4.png" alt="">
+        <img class="floater floater-5" src="images/image5.png" alt="">
+        <img class="floater floater-6" src="images/image6.png" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
