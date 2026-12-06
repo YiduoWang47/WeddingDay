@@ -220,7 +220,20 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
 
     function scrollByPhoto(direction) {
         const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        track.scrollBy({ left: direction * step(), behavior: calm ? "auto" : "smooth" });
+        const here = track.scrollLeft;
+        const trackLeft = track.getBoundingClientRect().left;
+
+        // Where each photo's left edge sits within the scrolling row
+        const lefts = [...track.querySelectorAll(".gallery-item")]
+            .map((item) => item.getBoundingClientRect().left - trackLeft + here);
+
+        const target = direction > 0
+            ? lefts.find((l) => l > here + 1)                   // the next photo to the right
+            : [...lefts].reverse().find((l) => l < here - 1);   // the closest photo to the left
+
+        if (target !== undefined) {
+            track.scrollTo({ left: target, behavior: calm ? "auto" : "smooth" });
+        }
     }
 
     function update() {                                  // grey out an arrow when there's nothing further that way
