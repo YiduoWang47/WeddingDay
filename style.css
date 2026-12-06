@@ -621,14 +621,15 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
 
 .gallery-item {
     flex: 0 0 auto;
-    width: 360px;
+    width: min-content;
     margin: 0;
     scroll-snap-align: start;
 }
 
 .gallery-item img {
     display: block;
-    width: 100%;
+    height: 540px;
+    width: auto;
     object-fit: cover;
     border-radius: 4px;
 }
