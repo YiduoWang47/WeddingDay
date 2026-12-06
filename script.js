@@ -212,12 +212,6 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     const prev = gallery.querySelector(".gallery-prev");
     const next = gallery.querySelector(".gallery-next");
 
-    function step() {                                    // one photo's width plus the gap between photos
-        const item = track.querySelector(".gallery-item");
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        return item.getBoundingClientRect().width + gap;
-    }
-
     function scrollByPhoto(direction) {
         const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const here = track.scrollLeft;
@@ -244,11 +238,12 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     prev.addEventListener("click", () => scrollByPhoto(-1));
     next.addEventListener("click", () => scrollByPhoto(1));
     track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
 
-    // A closed <details> has no size, so measure again when it opens
-    const details = gallery.closest("details");
-    if (details) details.addEventListener("toggle", update);
+    // Re-check whenever the track or any photo changes size: the entry opening,
+    // an image finishing loading, the window resizing, the page zooming
+    const watcher = new ResizeObserver(update);
+    watcher.observe(track);
+    track.querySelectorAll(".gallery-item").forEach((item) => watcher.observe(item));
 
     update();
 });
