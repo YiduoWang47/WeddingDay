@@ -662,3 +662,23 @@ details p { margin: 10px 0 0; color: var(--burgundy); }
     .gallery-arrow { width: 32px; height: 32px; }
     .gallery-item { width: 150px; }
 }
+
+/* ---------- Falling hearts ---------- */
+
+.heart {
+    position: fixed;
+    pointer-events: none;            /* never blocks clicks or taps */
+    z-index: 40;                     /* above the sidebar and floaters */
+    font-family: Arial, sans-serif;  /* a font that has the heart character */
+    line-height: 1;
+    animation-name: heart-fall;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+@keyframes heart-fall {
+    to {
+        transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--spin));
+        opacity: 0;
+    }
+}
