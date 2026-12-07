@@ -3,7 +3,7 @@
 (() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // respect "reduce motion" settings
 
-    const HEART_INTERVAL = 70;     // ms between hearts while the mouse moves (lower = more hearts)
+    const HEART_INTERVAL = 120;     // ms between hearts while the mouse moves (lower = more hearts)
     const MAX_HEARTS = 40;         // never more than this on screen at once
     const COLOURS = ["#D6293E", "#C41E3A", "#E0475B"];   // a few reds
 
