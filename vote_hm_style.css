@@ -1,7 +1,7 @@
 /* Styles for vote.html only (loaded after style.css) */
 
 .page-head { 
-    max-width: 760px;
+    max-width: 100%;
     padding: 72px 8vw;
     scroll-margin-top: 13vw;
 }
