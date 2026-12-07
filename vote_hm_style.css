@@ -7,7 +7,7 @@
 }
 
 @media (min-width: 801px) {
-    page-head{max-width: 54vw; }
+    .page-head{max-width: 54vw; }
 }
 
 .page-head h1 { 
