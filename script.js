@@ -36,7 +36,7 @@ sections.forEach((s) => observer.observe(s));
 
 // ---- Floaters (phone portrait): slide away once you scroll past the header ----
 const floatersEl = document.querySelector(".floaters");
-const heroEl = document.querySelector(".hero");
+const heroEl = document.querySelector(".hero, .page-head");
 
 if (floatersEl && heroEl) {
     const arrow = document.createElement("button");
@@ -107,7 +107,7 @@ function tick() {
         setTimeout(tick, 1000 - (Date.now() % 1000));
     }
 }
-tick();
+if (countdownEl) tick();
 
 // ---- Polaroids: tap to bring one to the front (touch screens only) ----
 const floaters = document.querySelectorAll(".floater");
