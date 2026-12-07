@@ -1,0 +1,91 @@
+/* Styles for vote.html only (loaded after style.css) */
+
+.page-head { padding: 96px 8vw 0; max-width: 760px; }
+.page-head h1 { font-size: clamp(56px, 8vw, 96px); margin: 0 0 8px; }
+.page-head p { margin: 0; color: var(--stone); }
+
+.sidebar a.current { 
+    color: #E6B7BF; 
+}      /* marks the page you're on */
+
+.vote-msg { 
+    min-height: 1.6em; 
+    margin: 0 0 12px; 
+    color: var(--stone); 
+}
+.vote-msg.error { 
+    color: #9B2C3B; 
+}
+
+.options { 
+    list-style: none; 
+    margin: 0 0 40px; 
+    padding: 0; 
+    display: grid; 
+    gap: 10px; 
+}
+
+.option {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1px solid rgba(36, 59, 47, 0.3);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--forest);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.option:hover { 
+    background: rgba(36, 59, 47, 0.06); 
+}
+
+.option[aria-pressed="true"] { 
+    background: var(--forest); 
+    color: var(--mist); 
+    border-color: var(--forest); 
+}
+
+.option:disabled { 
+    opacity: 0.6; 
+    cursor: wait; 
+}
+
+.option-count { 
+    font-weight: 500; 
+    white-space: nowrap; 
+}
+
+.suggest-title { 
+    font-size: 40px; 
+    margin-bottom: 16px; 
+}
+
+.suggest { 
+    display: flex; 
+    gap: 8px; 
+}
+.suggest input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(36, 59, 47, 0.4);
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+}
+.suggest button {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--forest);
+    color: var(--mist);
+    font: inherit;
+    cursor: pointer;
+}
+.suggest button:disabled { opacity: 0.6; cursor: wait; }

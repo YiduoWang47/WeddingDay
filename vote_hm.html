@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote for Our Honeymoon</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="vote_hm_style.css">
+</head>
+
+<body>
+
+    <button type="button" id="nav-toggle" class="nav-toggle"
+            aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- Same sidebar as index.html, except the section links point back to the main page -->
+    <aside id="sidebar" class="sidebar">
+        <a href="#top" class="sidebar-title">Jack &amp; Christine</a>
+
+        <nav>
+            <ul>
+                <p class="lang-switch"><a href="zh/index.html" lang="zh">中文</a> | English</p>
+                <li><a href="#journey">Our Journey</a></li>
+                <li><a href="#date">Schedule</a></li>
+                <li><a href="#maps">Maps and Travel</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="vote_hm.html" class="current">Vote</a></li>
+            </ul>
+        </nav>
+
+        <a href="#top" class="back-to-top">Back to Top</a>
+    </aside>
+
+    <main id="top" class="main">
+
+        <header class="page-head">
+            <h1>Vote for Our Honeymoon Destination!</h1>
+            <p>Help us choose the most romantic destination for our honeymoon!</p>
+        </header>
+
+        <section>
+            <p id="vote-msg" class="vote-msg" role="status">Loading the options...</p>
+
+            <ul id="options" class="options"></ul>
+
+            <h2 class="suggest-title">Suggest your own</h2>
+            <form id="suggest-form" class="suggest">
+                <input id="suggest-input" type="text" maxlength="60"
+                       placeholder="Type your suggestion" aria-label="Your suggestion">
+                <button type="submit">Add</button>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="vote_hm_script.js"></script>
+</body>
+</html>
