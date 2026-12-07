@@ -19,6 +19,8 @@
     color: #E6B7BF; 
 }      /* marks the page you're on */
 
+.vote-section { padding-top: 24px; }
+
 .vote-msg { 
     min-height: 1.6em; 
     margin: 0 0 12px; 
@@ -27,6 +29,7 @@
 .vote-msg.error { 
     color: #9B2C3B; 
 }
+.vote-msg:empty { display: none; }
 
 .options { 
     list-style: none; 
