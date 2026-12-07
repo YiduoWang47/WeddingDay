@@ -2,7 +2,7 @@
 
 .page-head { padding: 96px 8vw 0; max-width: 760px; }
 .page-head h1 { font-size: clamp(56px, 8vw, 96px); margin: 0 0 8px; }
-.page-head p { margin: 0; color: var(--stone); }
+.page-head p { margin: 8px 0 0; color: var(--burgundy); font-size: 1.25rem; }
 
 .sidebar a.current { 
     color: #E6B7BF; 
