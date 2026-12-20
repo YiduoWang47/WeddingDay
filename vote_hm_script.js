@@ -53,11 +53,8 @@
 
             const name = document.createElement("span");
             name.textContent = o.name;                       // textContent, so typed text can't inject HTML
-            const count = document.createElement("span");
-            count.className = "option-count";
-            count.textContent = o.votes === 1 ? "1 vote" : `${o.votes} votes`;
             
-            btn.append(name, count);
+            btn.append(name);
             li.append(btn);
             return li;
         }));
