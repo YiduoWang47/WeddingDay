@@ -41,7 +41,7 @@
     // Most votes first; ties keep their sheet order
     function render() {
         const sorted = options.map((o, i) => ({ ...o, i }))
-            .sort((a, b) => b.votes - a.votes || a.i - b.i);
+            .sort((a, b) => voted.has(b.id) - voted.has(a.id) || a.i - b.i);
 
         listEl.replaceChildren(...sorted.map((o) => {
             const li = document.createElement("li");
